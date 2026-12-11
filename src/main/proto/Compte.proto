@@ -1,0 +1,29 @@
+syntax = "proto3";
+option java_package = "ma.tp18.grpc.stubs";
+option java_multiple_files = true;
+
+service CompteService {
+  rpc allComptes(GetAllComptesRequest) returns (GetAllComptesResponse);
+  rpc compteById(GetCompteByIdRequest) returns (GetCompteByIdResponse);
+  rpc totalSolde(GetTotalSoldeRequest) returns (GetTotalSoldeResponse);
+  rpc saveCompte(SaveCompteRequest) returns (SaveCompteResponse);
+}
+
+enum TypeCompte { COURANT = 0; EPARGNE = 1; }
+
+message Compte {
+  string id = 1;
+  float solde = 2;
+  string dateCreation = 3;
+  TypeCompte type = 4;
+}
+
+message GetAllComptesRequest {}
+message GetAllComptesResponse { repeated Compte comptes = 1; }
+message GetCompteByIdRequest { string id = 1; }
+message GetCompteByIdResponse { Compte compte = 1; }
+message GetTotalSoldeRequest {}
+message GetTotalSoldeResponse { int32 count = 1; float sum = 2; float average = 3; }
+message CompteRequest { float solde = 1; string dateCreation = 2; TypeCompte type = 3; }
+message SaveCompteRequest { CompteRequest compte = 1; }
+message SaveCompteResponse { Compte compte = 1; }
